@@ -24,6 +24,30 @@
           "value": "该猜想表明，约去两个约数和的公因子之后，可用指定素因数指数的奇偶性确定分子模三的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the prime factor set is empty and the reduced numerator is one. The indicator also selects one when the selected class is empty in a nonempty prime factor set.",
+        "correspondence": {
+          "conclusion": "The reduced numerator remainder is one when all selected exponents are even and zero otherwise.",
+          "correspondence": "The natural-number bound, divisor sums, gcd quotient, remainder and prime-factor conditional in Lean give the same domain and equality.",
+          "definitions": "The reduced numerator of the ratio of divisor sums with exponents three and one is the first sum divided by their gcd. A353816 supplies the parity indicator.",
+          "hypotheses": "The input is a positive integer. Prime divisor membership and the residue test are part of the indicator.",
+          "reviewer": "site-review-m-ys4da4YhrAavyMjVJuQuTcRijNTpHc8zifj0m5X68",
+          "scope": "The complete A091259 congruence covers all positive indices. A091258 concerns the separate range of reduced denominators.",
+          "source_statement": "A091259 FORMULA item three states that the remainder of a(n) modulo three equals A353816(n). The entry title defines the sequence and OFFSET starts at one."
+        },
+        "dependencies": "The frozen target uses Mathlib. The Trureturing declaration is imported by the reference solution.",
+        "domains": "The input is a positive natural number. The selected primes belong to the finite prime factor set of this same integer.",
+        "evidence": {
+          "audit_sha256": "104bf0a8a710207988c16f50b4e561f9b21ab4a0daccd14509242139ba7e2ab2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "117172a6632d8f7b735436dd988d070c6391ea4d23313b1e0eaaffefc8844c8b"
+        },
+        "nonvacuity": "The positive inputs 1 and 2 realize the two branches of the indicator.",
+        "preparer": "site-publication-2ff3e7b9c94a1925b8c0eae9e694b381a6b617ab",
+        "reviewer": "site-review-m-ys4da4YhrAavyMjVJuQuTcRijNTpHc8zifj0m5X68",
+        "source_sha256": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da",
+        "target_digest": "f6f500ff3d49d651ffd36f3075f115234229f1b0bbbb3fdfda1e3e7284c30d32"
+      },
       "source": {
         "authors": [
           "Michel Marcus"
@@ -34,7 +58,7 @@
         "revision": "2ff3e7b9c94a1925b8c0eae9e694b381a6b617ab",
         "sha256": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6f500ff3d49d651ffd36f3075f115234229f1b0bbbb3fdfda1e3e7284c30d32"
     }
   }

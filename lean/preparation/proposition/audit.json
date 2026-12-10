@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first permitted input is n = 1. The first component of OFFSET excludes n = 0.",
+      "clause": "positive-domain",
+      "conclusion": "The remainder equality is required for every positive index of A091259.",
+      "definitions": "Natural numbers with a strict lower bound of zero represent the positive integers used by the entry.",
+      "dependencies": "Mathlib supplies natural-number order. The domain matches the first component of the OEIS offset.",
+      "hypotheses": "The sole input premise is 0 < n. The congruence restriction on p belongs to the indicator.",
+      "nonvacuity": "The premise is inhabited by n = 1, at which both divisor sums equal one.",
+      "quantifiers": "OFFSET starts at index one. Lean quantifies over every n : ℕ and requires 0 < n.",
+      "scope_and_credit": "The quantified domain is the full positive sequence domain of the Michel Marcus conjecture of 11 August 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both divisor sums equal one at n = 1 because its unique positive divisor is one.",
+      "clause": "divisor-sums",
+      "conclusion": "The ratio uses the sum of divisor cubes above and the ordinary divisor sum below.",
+      "definitions": "ArithmeticFunction.sigma k sums k-th powers of positive divisors. The target specializes k to 3 and 1.",
+      "dependencies": "Mathlib supplies ArithmeticFunction.sigma. OEIS A091259 links A001158 and A000203 for the two sums.",
+      "hypotheses": "Positivity of n supplies the finite set of positive divisors including divisor one.",
+      "nonvacuity": "For every permitted n, divisor one contributes one, so both natural sums are positive.",
+      "quantifiers": "The same quantified positive n is the argument of both divisor sums. The notation for general k specifies their common definition.",
+      "scope_and_credit": "The definition expands the notation in the OEIS entry title. Expressing sigma k for general k explains the two indices used.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the sums are coprime, the divisor is one. For n = 1 the reduced numerator is one.",
+      "clause": "reduced-numerator",
+      "conclusion": "The natural quotient sigma 3 divided by the greatest common divisor equals a(n) before taking the residue.",
+      "definitions": "For positive integers A and B, A divided by gcd(A,B) is the numerator of A/B in lowest terms with positive denominator.",
+      "dependencies": "Mathlib supplies Nat.gcd and natural division. Divisibility by the gcd gives an exact natural quotient.",
+      "hypotheses": "The divisor sums are positive at every allowed n. Their positive greatest common divisor divides both exactly.",
+      "nonvacuity": "At n = 2 the unreduced ratio is 9/3, with reduced numerator three and positive denominator.",
+      "quantifiers": "The numerator is defined at each positive n, with both operands evaluated at the same input.",
+      "scope_and_credit": "The entry credited to Labos Elemer provides the numerator sequence. Marcus proposed its modulo-three law in 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2, the exponent is odd and the numerator is 3. For n = 4, the exponent is even and the numerator is 73.",
+      "clause": "mod-three-indicator",
+      "conclusion": "The equality asserts residue one when every selected exponent is even and zero when some selected exponent is odd.",
+      "definitions": "Nat.mod computes the remainder. n.factorization p gives the exponent of p and Even states that this exponent is a multiple of two.",
+      "dependencies": "The documentation identifies the prime criterion of A353816. The frozen target uses this stated criterion for the named indicator.",
+      "hypotheses": "Membership in the finite prime factor set gives the prime divisors of the positive n. The implication selects residue two.",
+      "nonvacuity": "The inputs 2 and 4 realize both branches through odd and even exponents of the prime 2.",
+      "quantifiers": "For each positive n, the inner universal assertion ranges over p in n.primeFactors and tests exponents when p % 3 = 2.",
+      "scope_and_credit": "The fixed Trureturing theorem proves the whole equality in the positive direction after unfolding its A353816 indicator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 there are no prime factors. At n = 3 the prime factor three is outside the selected class.",
+      "clause": "empty-prime-condition",
+      "conclusion": "An empty class of prime divisors of residue two requires reduced numerator residue one.",
+      "definitions": "The right-hand side is the value one whenever that universal implication holds.",
+      "dependencies": "Mathlib supplies primeFactors and factorization. The empty case is a consequence of the logical form of the condition.",
+      "hypotheses": "The sole external assumption is positivity. The conditional applies even when the prime factor set is empty.",
+      "nonvacuity": "The first positive index itself realizes the empty prime class and a reduced numerator of one.",
+      "quantifiers": "When the selected class is empty, every prime factor in the larger set satisfies the implication in the universal condition.",
+      "scope_and_credit": "The empty case is explicitly stated in the frozen assumptions and is part of the A353816 prime criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "117172a6632d8f7b735436dd988d070c6391ea4d23313b1e0eaaffefc8844c8b",
+  "repository": "lean4human/L4H-20261210-155456-5D25-oeis-a091259-reduced-numerator-mod-three",
+  "reviewer_operation": "site-review-m-ys4da4YhrAavyMjVJuQuTcRijNTpHc8zifj0m5X68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The title and divisor-sum links define the reduced numerator and OFFSET starts at one. FORMULA item three specifies the remainder equality and names A353816. The archival source and fixed declaration document the expanded prime-exponent indicator. The frozen text and Lean preserve the quantities, full positive domain, both outputs and the empty prime case. The other two FORMULA items are stated assertions, while the A091258 denominator range is a separate question.",
+  "source_digest": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da",
+  "target_id": "proposition"
+}

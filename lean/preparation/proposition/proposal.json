@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\sigma_k(n)=\\sum_{d\\mid n}d^k$, where the sum is over positive divisors.",
+      "id": "divisor-sums",
+      "lean_fragment": "((ArithmeticFunction.sigma 3) n /\n      Nat.gcd ((ArithmeticFunction.sigma 3) n) ((ArithmeticFunction.sigma 1) n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the numerator of $\\sigma_3(n)/\\sigma_1(n)$ when written in lowest terms with positive denominator.",
+      "id": "reduced-numerator",
+      "lean_fragment": "((ArithmeticFunction.sigma 3) n /\n      Nat.gcd ((ArithmeticFunction.sigma 3) n) ((ArithmeticFunction.sigma 1) n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the remainder of $a(n)$ modulo $3$ is $1$ if every prime divisor $p$ of $n$ with $p\\equiv 2\\pmod 3$ has even exponent in the prime factorization of $n$, and $0$ otherwise. This prime-factor criterion gives the indicator in OEIS A353816.",
+      "id": "mod-three-indicator",
+      "lean_fragment": "% 3 =\n      if ∀ p ∈ n.primeFactors, p % 3 = 2 → Even (n.factorization p) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ is a positive integer. The condition on prime divisors holds vacuously when there are no prime divisors congruent to $2$ modulo $3$.",
+      "id": "empty-prime-condition",
+      "lean_fragment": "if ∀ p ∈ n.primeFactors, p % 3 = 2 → Even (n.factorization p) then 1 else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ff3e7b9c94a1925b8c0eae9e694b381a6b617ab",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models reduction by the common gcd and states the indicator equality for all positive natural inputs.",
+      "credit": "Labos Elemer contributed the sequence in 2004, and Michel Marcus proposed the congruence in 2024. The cited Trureturing theorem proves the entire prime-criterion formulation.",
+      "motivation": "The conjecture determines the reduced numerator modulo three from the exponent parity of prime factors of residue two.",
+      "statement": "For each positive integer $n$, let $\\sigma_k(n)=\\sum_{d\\mid n}d^k$, where the sum is over positive divisors. Let $a(n)$ be the numerator of $\\sigma_3(n)/\\sigma_1(n)$ when written in lowest terms with positive denominator.\n\nProve that the remainder of $a(n)$ modulo $3$ is $1$ if every prime divisor $p$ of $n$ with $p\\equiv 2\\pmod 3$ has even exponent in the prime factorization of $n$, and $0$ otherwise. This prime-factor criterion gives the indicator in OEIS A353816.",
+      "title": "Marcus’s conjecture on the reduced numerator of a divisor-sum ratio modulo three"
+    },
+    "zh": {
+      "contribution": "Lean 用最大公因数表达约分，用对素因数指数的全称条件表达示性函数，覆盖每个正整数。",
+      "credit": "Labos Elemer 于 2004 年贡献条目。Michel Marcus 于 2024 年提出猜想。引用的 Trureturing 固定声明证明了完整的素因数判据形式。",
+      "motivation": "猜想用模三余二的素因数指数的奇偶性，确定两个约数和约分后的分子模三的余数。",
+      "statement": "对每个正整数 $n$，令 $\\sigma_k(n)=\\sum_{d\\mid n}d^k$，其中求和遍历 $n$ 的所有正约数。将 $\\sigma_3(n)/\\sigma_1(n)$ 写成分母为正的最简分数，记其分子为 $a(n)$。\n\n证明 $a(n)$ 除以 $3$ 的余数按如下规则确定。若 $n$ 的每个满足 $p\\equiv 2\\pmod 3$ 的素因数 $p$ 在素因数分解中的指数都是偶数，则余数为 $1$，其余情形的余数为 $0$。这一素因数判据给出 OEIS A353816 的示性函数。",
+      "title": "Marcus 关于约数和之比的既约分子模三的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155456-5D25-oeis-a091259-reduced-numerator-mod-three",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the prime factor set is empty and the reduced numerator is one. The indicator also selects one when the selected class is empty in a nonempty prime factor set.",
+    "correspondence": {
+      "conclusion": "The reduced numerator remainder is one when all selected exponents are even and zero otherwise.",
+      "correspondence": "The natural-number bound, divisor sums, gcd quotient, remainder and prime-factor conditional in Lean give the same domain and equality.",
+      "definitions": "The reduced numerator of the ratio of divisor sums with exponents three and one is the first sum divided by their gcd. A353816 supplies the parity indicator.",
+      "hypotheses": "The input is a positive integer. Prime divisor membership and the residue test are part of the indicator.",
+      "reviewer": "site-review-m-ys4da4YhrAavyMjVJuQuTcRijNTpHc8zifj0m5X68",
+      "scope": "The complete A091259 congruence covers all positive indices. A091258 concerns the separate range of reduced denominators.",
+      "source_statement": "A091259 FORMULA item three states that the remainder of a(n) modulo three equals A353816(n). The entry title defines the sequence and OFFSET starts at one."
+    },
+    "dependencies": "The frozen target uses Mathlib. The Trureturing declaration is imported by the reference solution.",
+    "domains": "The input is a positive natural number. The selected primes belong to the finite prime factor set of this same integer.",
+    "nonvacuity": "The positive inputs 1 and 2 realize the two branches of the indicator.",
+    "preparer": "site-publication-2ff3e7b9c94a1925b8c0eae9e694b381a6b617ab",
+    "reviewer": "site-review-m-ys4da4YhrAavyMjVJuQuTcRijNTpHc8zifj0m5X68",
+    "source_sha256": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da",
+    "target_digest": "f6f500ff3d49d651ffd36f3075f115234229f1b0bbbb3fdfda1e3e7284c30d32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Marcus"
+    ],
+    "locator": "A091259, FORMULA, third item, “Conjecture: a(n) (mod 3) = A353816(n).” Michel Marcus added it on 11 August 2024. The entry title and OFFSET specify the numerator sequence and its first index.",
+    "path": "README.md",
+    "prior_credit": "Labos Elemer contributed the original A091259 sequence entry on 12 February 2004. Michel Marcus proposed the mod-three congruence on 11 August 2024. The cited Trureturing theorem proves the full congruence in the prime-exponent formulation of OEIS A353816.",
+    "revision": "2ff3e7b9c94a1925b8c0eae9e694b381a6b617ab",
+    "sha256": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da"
+  },
+  "source_digest": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da",
+  "sources": {
+    "README.md": {
+      "sha256": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((ArithmeticFunction.sigma 3) n /\n      Nat.gcd ((ArithmeticFunction.sigma 3) n) ((ArithmeticFunction.sigma 1) n)) % 3 =\n      if ∀ p ∈ n.primeFactors, p % 3 = 2 → Even (n.factorization p) then 1 else 0\n",
+    "state": "preparing",
+    "target_digest": "f6f500ff3d49d651ffd36f3075f115234229f1b0bbbb3fdfda1e3e7284c30d32"
+  },
+  "target_id": "proposition"
+}
