@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155456-5D25-oeis-a091259-reduced-numerator-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $\\sigma_k(n)=\\sum_{d\\mid n}d^k$, where the sum is over positive divisors. Let $a(n)$ be the numerator of $\\sigma_3(n)/\\sigma_1(n)$ when written in lowest terms with positive denominator.\n\nProve that the remainder of $a(n)$ modulo $3$ is $1$ if every prime divisor $p$ of $n$ with $p\\equiv 2\\pmod 3$ has even exponent in the prime factorization of $n$, and $0$ otherwise. This prime-factor criterion gives the indicator in OEIS A353816.",
+          "title": "Marcus’s conjecture on the reduced numerator of a divisor-sum ratio modulo three",
+          "value": "The conjecture determines the residue of the reduced numerator from the parities of selected prime exponents, even when the two divisor sums have common factors."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $\\sigma_k(n)=\\sum_{d\\mid n}d^k$，其中求和遍历 $n$ 的所有正约数。将 $\\sigma_3(n)/\\sigma_1(n)$ 写成分母为正的最简分数，记其分子为 $a(n)$。\n\n证明 $a(n)$ 除以 $3$ 的余数按如下规则确定。若 $n$ 的每个满足 $p\\equiv 2\\pmod 3$ 的素因数 $p$ 在素因数分解中的指数都是偶数，则余数为 $1$，其余情形的余数为 $0$。这一素因数判据给出 OEIS A353816 的示性函数。",
+          "title": "Marcus 关于约数和之比的既约分子模三的猜想",
+          "value": "该猜想表明，约去两个约数和的公因子之后，可用指定素因数指数的奇偶性确定分子模三的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Marcus"
+        ],
+        "locator": "A091259, FORMULA, third item, “Conjecture: a(n) (mod 3) = A353816(n).” Michel Marcus added it on 11 August 2024. The entry title and OFFSET specify the numerator sequence and its first index.",
+        "path": "README.md",
+        "prior_credit": "Labos Elemer contributed the original A091259 sequence entry on 12 February 2004. Michel Marcus proposed the mod-three congruence on 11 August 2024. The cited Trureturing theorem proves the full congruence in the prime-exponent formulation of OEIS A353816.",
+        "revision": "2ff3e7b9c94a1925b8c0eae9e694b381a6b617ab",
+        "sha256": "5912bf7004e43ef2af8f88912d9280960a9eba025ca550960c9ba6648c4928da"
+      },
+      "state": "preparing",
+      "target_digest": "f6f500ff3d49d651ffd36f3075f115234229f1b0bbbb3fdfda1e3e7284c30d32"
+    }
+  }
 }
